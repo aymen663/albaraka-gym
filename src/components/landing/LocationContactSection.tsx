@@ -1,0 +1,140 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Clock, Compass, ExternalLink, MapPin, Phone, Star } from "lucide-react";
+
+const OPENING_HOURS = [
+  { days: "Monday", hours: "Closed", closed: true },
+  { days: "Tuesday – Sunday", hours: "10:00 – 21:00", closed: false },
+];
+
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=ALbaraka+GYM+9W8W%2BF9+Sidi+Alouane+5190";
+
+export function LocationContactSection() {
+  return (
+    <section
+      id="location"
+      className="relative border-t border-white/[0.06] bg-[#0D0D0D] py-16 sm:py-24 lg:py-28"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col justify-between gap-4 md:flex-row md:items-end"
+        >
+          <div>
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.24em] text-[#FF5500] uppercase">
+              <MapPin className="h-3.5 w-3.5" />
+              Location & Contact
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-white uppercase sm:text-4xl">
+              Visit ALbaraka GYM.
+            </h2>
+          </div>
+          <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-zinc-200 md:self-auto">
+            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+            <span className="font-bold">5.0</span>
+            <span className="text-zinc-400">· Salle de gym · Sidi Alouane</span>
+          </div>
+        </motion.div>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* Opening Hours Glass Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45 }}
+            className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/20 sm:p-7"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5 text-sm font-bold text-white">
+                <Clock className="h-4 w-4 text-[#CCFF00]" />
+                Opening Hours
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CCFF00]/15 px-2.5 py-1 text-[11px] font-semibold text-[#CCFF00] tabular-nums">
+                Tue–Sun · 10:00 – 21:00
+              </span>
+            </div>
+            <div className="mt-5 space-y-3.5">
+              {OPENING_HOURS.map((row) => (
+                <div
+                  key={row.days}
+                  className="flex items-center justify-between border-b border-white/[0.06] pb-3 text-sm last:border-b-0 last:pb-0"
+                >
+                  <span className="text-zinc-300">{row.days}</span>
+                  <span
+                    className={`font-semibold tabular-nums ${
+                      row.closed
+                        ? "rounded-full border border-red-500/30 bg-red-500/12 px-2.5 py-0.5 text-xs text-red-300"
+                        : "text-white"
+                    }`}
+                  >
+                    {row.hours}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Address, Plus Code & Direct Phone Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="flex flex-col justify-between gap-5 rounded-3xl border border-white/[0.08] bg-[#111111] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#CCFF00]/30 sm:p-7"
+          >
+            <div className="space-y-4 text-sm">
+              <div className="flex items-start gap-3.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#CCFF00]" />
+                <div>
+                  <div className="font-semibold text-white">
+                    Cité Dar Chaabane, Sidi Alouane 5190
+                  </div>
+                  <div className="mt-0.5 text-zinc-400">
+                    ALbaraka GYM · Mahdia, Tunisia
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5">
+                <Compass className="h-4 w-4 shrink-0 text-[#CCFF00]" />
+                <span className="font-mono text-xs font-medium text-zinc-200">
+                  9W8W+F9 Sidi Alouane
+                </span>
+              </div>
+
+              <div className="flex items-center gap-3.5">
+                <Phone className="h-4 w-4 shrink-0 text-[#FF5500]" />
+                <a
+                  href="tel:+21653260324"
+                  className="font-mono font-semibold text-white transition hover:text-[#CCFF00] tabular-nums"
+                >
+                  +216 53 260 324
+                </a>
+                <span className="font-mono text-xs text-zinc-500">
+                  (53 260 324)
+                </span>
+              </div>
+            </div>
+
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#CCFF00]/35 bg-[#CCFF00]/12 px-4 py-3 text-xs font-bold text-[#CCFF00] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#CCFF00] hover:text-black active:scale-[0.98] sm:w-fit sm:py-2.5"
+            >
+              <MapPin className="h-3.5 w-3.5" />
+              Open in Google Maps
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
