@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "build": "prisma generate && next build --webpack",
+    "postinstall": "prisma generate",
     "start": "next start",
     "lint": "eslint",
     "db:push": "prisma db push",
@@ -13,9 +14,10 @@
   "dependencies": {
     "@fontsource/inter": "^5.2.5",
     "@fontsource/montserrat": "^5.2.5",
+    "@neon/config": "^1.14.20",
+    "@neon/env": "^2.1.23",
     "@prisma/client": "^6.16.0",
     "framer-motion": "^12.16.0",
-    "google-antigravity": "file:../../../../AppData/Local/Programs/Antigravity IDE/resources/app/extensions/agy",
     "lucide-react": "^0.511.0",
     "next": "16.5.1",
     "react": "19.3.1",
