@@ -226,7 +226,10 @@ export function MemberDashboardClient({
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-[11px] font-bold tracking-wider text-zinc-300 uppercase">
                 <Sparkles className="h-3.5 w-3.5 text-[#CCFF00]" />
-                {member.planLabel} Plan
+                {member.planLabel} Plan ·{" "}
+                <span className="text-[#CCFF00] tabular-nums">
+                  {member.pricePaid} DT
+                </span>
               </div>
 
               <div className="mt-5 flex items-baseline gap-3">
@@ -364,8 +367,10 @@ export function MemberDashboardClient({
               {formatCountdownLabel(member.remainingDays)}
             </div>
             <div className="mt-1 text-xs text-zinc-400 tabular-nums">
-              Standard monthly rate:{" "}
-              <span className="font-semibold text-[#CCFF00]">50 DT</span>
+              Subscription price paid:{" "}
+              <span className="font-semibold text-[#CCFF00]">
+                {member.pricePaid} DT
+              </span>
             </div>
           </div>
         </div>
