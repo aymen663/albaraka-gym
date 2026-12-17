@@ -162,7 +162,7 @@ export function ProgramsSection({
                   {program.image ? (
                     <Image
                       src={program.image}
-                      alt={program.title}
+                      alt={`${program.title} training zone at ALbaraka GYM Sidi Alouane`}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -247,7 +247,7 @@ export function ProgramsSection({
                 {activeProgram.image ? (
                   <Image
                     src={activeProgram.image}
-                    alt={activeProgram.title}
+                    alt={`${activeProgram.title} training program at ALbaraka GYM`}
                     fill
                     className="object-cover"
                   />

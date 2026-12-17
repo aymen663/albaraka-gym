@@ -1,8 +1,15 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { NOINDEX_ROBOTS } from "@/lib/site";
 import { AdminLoginView } from "@/components/admin/AdminLoginView";
+
+export const metadata: Metadata = {
+  title: "Admin Login",
+  robots: NOINDEX_ROBOTS,
+};
 
 async function AdminLoginGate() {
   await connection();

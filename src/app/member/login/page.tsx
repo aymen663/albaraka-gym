@@ -1,9 +1,18 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getAuthenticatedMemberId } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { NOINDEX_ROBOTS } from "@/lib/site";
 import { MemberLoginView } from "@/components/member/MemberLoginView";
+
+export const metadata: Metadata = {
+  title: "Member Login",
+  description:
+    "Sign in to view your ALbaraka GYM membership pass, start date, expiration date, and remaining days.",
+  robots: NOINDEX_ROBOTS,
+};
 
 async function MemberLoginGate() {
   await connection();

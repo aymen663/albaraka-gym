@@ -34,7 +34,7 @@ export function Navbar() {
         <BrandMark />
 
         {/* Visible on both tablet (md) and desktop (lg+) */}
-        <nav className="hidden items-center gap-5 md:flex lg:gap-8">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-5 md:flex lg:gap-8">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}

@@ -1,11 +1,18 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getAuthenticatedMemberId } from "@/lib/auth";
 import { serializeMember } from "@/lib/member-serializer";
 import { getLocalTodayDateKey } from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
+import { NOINDEX_ROBOTS } from "@/lib/site";
 import { MemberDashboardClient } from "@/components/member/MemberDashboardClient";
+
+export const metadata: Metadata = {
+  title: "Member Pass",
+  robots: NOINDEX_ROBOTS,
+};
 
 async function MemberDashboardLoader() {
   await connection();

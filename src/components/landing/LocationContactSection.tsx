@@ -2,14 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Clock, Compass, ExternalLink, MapPin, Phone, Star } from "lucide-react";
-
-const OPENING_HOURS = [
-  { days: "Monday", hours: "Closed", closed: true },
-  { days: "Tuesday – Sunday", hours: "10:00 – 21:00", closed: false },
-];
-
-const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=ALbaraka+GYM+9W8W%2BF9+Sidi+Alouane+5190";
+import { BUSINESS_INFO } from "@/lib/site";
 
 export function LocationContactSection() {
   return (
@@ -56,11 +49,11 @@ export function LocationContactSection() {
                 Opening Hours
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CCFF00]/15 px-2.5 py-1 text-[11px] font-semibold text-[#CCFF00] tabular-nums">
-                Tue–Sun · 10:00 – 21:00
+                {BUSINESS_INFO.hoursSummary}
               </span>
             </div>
             <div className="mt-5 space-y-3.5">
-              {OPENING_HOURS.map((row) => (
+              {BUSINESS_INFO.openingHoursList.map((row) => (
                 <div
                   key={row.days}
                   className="flex items-center justify-between border-b border-white/[0.06] pb-3 text-sm last:border-b-0 last:pb-0"
@@ -88,15 +81,16 @@ export function LocationContactSection() {
             transition={{ duration: 0.45, delay: 0.08 }}
             className="flex flex-col justify-between gap-5 rounded-3xl border border-white/[0.08] bg-[#111111] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#CCFF00]/30 sm:p-7"
           >
-            <div className="space-y-4 text-sm">
+            <address className="not-italic space-y-4 text-sm">
               <div className="flex items-start gap-3.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#CCFF00]" />
                 <div>
                   <div className="font-semibold text-white">
-                    Cité Dar Chaabane, Sidi Alouane 5190
+                    {BUSINESS_INFO.streetAddress}, {BUSINESS_INFO.addressLocality}{" "}
+                    {BUSINESS_INFO.postalCode}
                   </div>
                   <div className="mt-0.5 text-zinc-400">
-                    ALbaraka GYM · Mahdia, Tunisia
+                    {BUSINESS_INFO.name} · {BUSINESS_INFO.addressRegion}, Tunisia
                   </div>
                 </div>
               </div>
@@ -104,26 +98,26 @@ export function LocationContactSection() {
               <div className="flex items-center gap-3.5">
                 <Compass className="h-4 w-4 shrink-0 text-[#CCFF00]" />
                 <span className="font-mono text-xs font-medium text-zinc-200">
-                  9W8W+F9 Sidi Alouane
+                  {BUSINESS_INFO.plusCode}
                 </span>
               </div>
 
               <div className="flex items-center gap-3.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#FF5500]" />
                 <a
-                  href="tel:+21653260324"
+                  href={`tel:${BUSINESS_INFO.telephone}`}
                   className="font-mono font-semibold text-white transition hover:text-[#CCFF00] tabular-nums"
                 >
-                  +216 53 260 324
+                  {BUSINESS_INFO.telephoneDisplay}
                 </a>
                 <span className="font-mono text-xs text-zinc-500">
-                  (53 260 324)
+                  ({BUSINESS_INFO.localPhoneDisplay})
                 </span>
               </div>
-            </div>
+            </address>
 
             <a
-              href={MAPS_URL}
+              href={BUSINESS_INFO.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#CCFF00]/35 bg-[#CCFF00]/12 px-4 py-3 text-xs font-bold text-[#CCFF00] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#CCFF00] hover:text-black active:scale-[0.98] sm:w-fit sm:py-2.5"
