@@ -130,7 +130,6 @@ function MemberModalForm({
   function handlePlanChange(nextPlan: SubscriptionPlanId) {
     const cfg = getPlanConfig(nextPlan);
     setPlan(nextPlan);
-    setPricePaid(String(cfg.price));
     if (!manualEndOverride && startDate) {
       setEndDate(addMonthsToDateKey(startDate, cfg.months));
     }
@@ -166,6 +165,12 @@ function MemberModalForm({
     setSaving(true);
 
     try {
+      const parsedPrice = Number(pricePaid);
+      const resolvedPrice =
+        pricePaid.trim() !== "" && Number.isFinite(parsedPrice) && parsedPrice >= 0
+          ? Math.round(parsedPrice)
+          : getPlanConfig(plan).price;
+
       const payload = {
         fullName,
         phone,
@@ -174,7 +179,7 @@ function MemberModalForm({
         plan,
         startDate,
         endDate,
-        pricePaid: Number(pricePaid) || getPlanConfig(plan).price,
+        pricePaid: resolvedPrice,
         notes: notes.trim() || null,
       };
 
