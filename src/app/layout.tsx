@@ -8,9 +8,11 @@ import "@fontsource/montserrat/latin-700.css";
 import "@fontsource/montserrat/latin-800.css";
 import "@fontsource/montserrat/latin-900.css";
 import {
+  BUSINESS_INFO,
   SITE_DESCRIPTION,
   SITE_KEYWORDS,
   SITE_NAME,
+  SITE_SOCIAL_TITLE,
   SITE_TITLE,
   SITE_URL,
 } from "@/lib/site";
@@ -52,20 +54,20 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     siteName: SITE_NAME,
     url: SITE_URL,
-    title: SITE_TITLE,
+    title: SITE_SOCIAL_TITLE,
     description: SITE_DESCRIPTION,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} — Salle de Sport & Musculation à Sidi Alouane`,
+        alt: `${SITE_NAME} — Salle de Sport & Salle de Musculation Sidi Alouane`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
+    title: SITE_SOCIAL_TITLE,
     description: SITE_DESCRIPTION,
     images: ["/opengraph-image"],
   },
@@ -79,6 +81,12 @@ export const metadata: Metadata = {
       "max-snippet": -1,
       "max-video-preview": -1,
     },
+  },
+  other: {
+    "geo.region": BUSINESS_INFO.isoRegion,
+    "geo.placename": "Sidi Alouane, Mahdia, Tunisia",
+    "geo.position": `${BUSINESS_INFO.latitude};${BUSINESS_INFO.longitude}`,
+    ICBM: `${BUSINESS_INFO.latitude}, ${BUSINESS_INFO.longitude}`,
   },
   ...(googleVerification
     ? {

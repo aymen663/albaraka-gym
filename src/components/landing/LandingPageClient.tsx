@@ -52,7 +52,7 @@ export function LandingPageClient() {
             </Link>
           </div>
           <p className="text-xs text-zinc-500">
-            © 2026 ALbaraka GYM · Cité Dar Chaabane, Sidi Alouane 5190, Mahdia · +216 53 260 324
+            © 2026 ALbaraka GYM · Salle de sport & musculation · Cité Dar Chaabane, Sidi Alouane 5190, Mahdia, Tunisia · +216 53 260 324
           </p>
         </div>
       </footer>

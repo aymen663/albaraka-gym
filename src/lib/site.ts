@@ -5,39 +5,48 @@ export const SITE_URL = (
 export const SITE_NAME = "ALbaraka GYM";
 
 export const SITE_TITLE =
-  "ALbaraka GYM | Salle de Sport & Musculation à Sidi Alouane";
+  "ALbaraka GYM | Salle de Sport & Salle de Musculation Sidi Alouane";
+
+export const SITE_SOCIAL_TITLE =
+  "ALbaraka GYM — Salle de Sport Sidi Alouane | Fitness Mahdia Tunisia";
 
 export const SITE_DESCRIPTION =
-  "ALbaraka GYM — Salle de sport et musculation à Cité Dar Chaabane, Sidi Alouane 5190 (Mahdia, Tunisie). Musculation, Cardio, CrossFit, Coaching Personnel et suivi d'abonnement.";
+  "ALbaraka GYM — Salle de sport et salle de musculation Sidi Alouane (Cité Dar Chaabane 5190). Gym Sidi Alouane & fitness Mahdia Tunisia : musculation, cardio, CrossFit.";
 
 export const SITE_KEYWORDS = [
   "ALbaraka GYM",
+  "Salle de sport Sidi Alouane",
+  "Salle de musculation Sidi Alouane",
+  "Gym Sidi Alouane",
+  "Fitness Mahdia Tunisia",
   "Al Baraka Gym",
-  "Albaraka Gym Tunisia",
-  "salle de sport Sidi Alouane",
   "salle de gym Sidi Alouane",
-  "musculation Sidi Alouane",
-  "gym Sidi Alouane",
-  "salle de sport Mahdia",
   "musculation Mahdia",
+  "salle de sport Mahdia",
   "CrossFit Sidi Alouane",
-  "cardio training",
-  "coaching personnel",
-  "personal training Tunisia",
-  "Cité Dar Chaabane Sidi Alouane",
-  "50 DT salle de sport",
+  "cardio training Tunisia",
+  "coaching personnel Sidi Alouane",
+  "Cité Dar Chaabane 5190",
 ];
 
 export const BUSINESS_INFO = {
   name: SITE_NAME,
-  alternateName: ["Al Baraka Gym", "ALbaraka GYM Sidi Alouane"],
-  category: "Salle de gym",
+  alternateName: [
+    "Al Baraka Gym",
+    "ALbaraka GYM Sidi Alouane",
+    "Salle de sport ALbaraka GYM",
+  ],
+  category: "Salle de sport",
   streetAddress: "Cité Dar Chaabane",
   addressLocality: "Sidi Alouane",
   addressRegion: "Mahdia",
   postalCode: "5190",
   addressCountry: "TN",
+  isoRegion: "TN-53",
   plusCode: "9W8W+F9 Sidi Alouane",
+  plusCodeFull: "8F7G9W8W+F9",
+  latitude: 35.366187,
+  longitude: 10.945938,
   telephone: "+21653260324",
   telephoneDisplay: "+216 53 260 324",
   localPhoneDisplay: "53 260 324",
@@ -81,11 +90,18 @@ export function getStructuredData() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["ExerciseGym", "HealthAndBeautyBusiness"],
+        "@type": [
+          "ExerciseGym",
+          "SportsActivityLocation",
+          "HealthAndBeautyBusiness",
+        ],
         "@id": gymId,
         name: BUSINESS_INFO.name,
         alternateName: [...BUSINESS_INFO.alternateName],
         description: SITE_DESCRIPTION,
+        keywords:
+          "ALbaraka GYM, Salle de sport Sidi Alouane, Salle de musculation Sidi Alouane, Gym Sidi Alouane, Fitness Mahdia Tunisia",
+        knowsLanguage: ["fr", "ar", "en"],
         url: SITE_URL,
         image: [
           `${SITE_URL}/images/hero-gym.jpg`,
@@ -106,9 +122,15 @@ export function getStructuredData() {
           postalCode: BUSINESS_INFO.postalCode,
           addressCountry: BUSINESS_INFO.addressCountry,
         },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: BUSINESS_INFO.latitude,
+          longitude: BUSINESS_INFO.longitude,
+        },
         areaServed: [
           { "@type": "City", name: "Sidi Alouane" },
           { "@type": "AdministrativeArea", name: "Mahdia" },
+          { "@type": "Country", name: "Tunisia" },
         ],
         openingHoursSpecification: [
           {

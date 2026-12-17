@@ -1,8 +1,39 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Clock, Compass, ExternalLink, MapPin, Phone, Star } from "lucide-react";
+import {
+  Clock,
+  Compass,
+  ExternalLink,
+  HelpCircle,
+  MapPin,
+  Phone,
+  Star,
+} from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/site";
+
+const LOCAL_FAQ = [
+  {
+    question: "Where is ALbaraka GYM located in Sidi Alouane, Mahdia?",
+    answer:
+      "ALbaraka GYM is located at Cité Dar Chaabane, Sidi Alouane 5190 (Plus Code 9W8W+F9 Sidi Alouane), in the Mahdia governorate of Tunisia.",
+  },
+  {
+    question: "What makes it the top salle de sport & salle de musculation in Sidi Alouane?",
+    answer:
+      "We combine calibrated bodybuilding racks, dumbbells up to 60 kg, cardio machines, CrossFit rigs, and personal training in a high-intensity dark-mode arena.",
+  },
+  {
+    question: "What are ALbaraka GYM's opening hours?",
+    answer:
+      "Our gym in Sidi Alouane is open Tuesday through Sunday from 10:00 to 21:00 and closed on Mondays.",
+  },
+  {
+    question: "How do I join or track my fitness membership in Mahdia Tunisia?",
+    answer:
+      "Visit us at Cité Dar Chaabane or call +216 53 260 324. Active members can log in anytime to check start dates, expiration dates, and remaining days.",
+  },
+];
 
 export function LocationContactSection() {
   return (
@@ -21,16 +52,18 @@ export function LocationContactSection() {
           <div>
             <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.24em] text-[#FF5500] uppercase">
               <MapPin className="h-3.5 w-3.5" />
-              Location & Contact
+              Gym Sidi Alouane · Location & Contact
             </span>
             <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-white uppercase sm:text-4xl">
-              Visit ALbaraka GYM.
+              Visit ALbaraka GYM Sidi Alouane.
             </h2>
           </div>
           <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-zinc-200 md:self-auto">
             <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
             <span className="font-bold">5.0</span>
-            <span className="text-zinc-400">· Salle de gym · Sidi Alouane</span>
+            <span className="text-zinc-400">
+              · Salle de sport · Sidi Alouane, Mahdia
+            </span>
           </div>
         </motion.div>
 
@@ -128,6 +161,35 @@ export function LocationContactSection() {
             </a>
           </motion.div>
         </div>
+
+        {/* Local SEO Guide & Frequently Asked Questions */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.45, delay: 0.12 }}
+          className="mt-8 rounded-3xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8"
+        >
+          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#CCFF00] uppercase">
+            <HelpCircle className="h-3.5 w-3.5" />
+            Fitness Mahdia Tunisia · Local Information
+          </div>
+          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {LOCAL_FAQ.map((item) => (
+              <div
+                key={item.question}
+                className="rounded-2xl border border-white/[0.06] bg-[#111111] p-5"
+              >
+                <h3 className="font-display text-sm font-bold text-white sm:text-base">
+                  {item.question}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                  {item.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

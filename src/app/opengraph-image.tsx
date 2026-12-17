@@ -97,14 +97,14 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
-              fontSize: 32,
+              fontSize: 30,
               fontWeight: 600,
               color: "#D4D4D8",
-              maxWidth: 920,
+              maxWidth: 960,
               lineHeight: 1.35,
             }}
           >
-            Bodybuilding · Cardio Conditioning · CrossFit · Personal Training
+            Salle de Sport & Musculation Sidi Alouane · Fitness Mahdia, Tunisia
           </div>
         </div>
 

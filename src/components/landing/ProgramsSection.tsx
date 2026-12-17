@@ -31,7 +31,7 @@ const PROGRAMS: ProgramItem[] = [
   {
     id: "bodybuilding",
     title: "Bodybuilding",
-    subtitle: "Hypertrophy & Strength Plateaus",
+    subtitle: "Salle de Musculation Sidi Alouane · Hypertrophy",
     accent: "lime",
     image: "/images/program-bodybuilding.jpg",
     intensity: "High Load · Progressive",
@@ -48,7 +48,7 @@ const PROGRAMS: ProgramItem[] = [
   {
     id: "cardio",
     title: "Cardio",
-    subtitle: "VO2 Max & Metabolic Engine",
+    subtitle: "Fitness Mahdia Tunisia · VO2 Max Engine",
     accent: "orange",
     image: "/images/program-cardio.jpg",
     intensity: "Zone 2–5 Conditioning",
@@ -82,7 +82,7 @@ const PROGRAMS: ProgramItem[] = [
   {
     id: "personal-training",
     title: "Personal Training",
-    subtitle: "1-on-1 Coaching & Biometrics",
+    subtitle: "1-on-1 Coaching · Gym Sidi Alouane",
     accent: "orange",
     intensity: "Tailored · Precision 1:1",
     schedule: "Tue–Sun · By Appointment (10:00 – 21:00)",
@@ -119,16 +119,16 @@ export function ProgramsSection({
           <div>
             <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.24em] text-[#CCFF00] uppercase">
               <Dumbbell className="h-3.5 w-3.5" />
-              Training Disciplines
+              Training Disciplines · Fitness Mahdia Tunisia
             </span>
             <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-white uppercase sm:text-4xl lg:text-5xl">
-              Four Zones. Zero Compromise.
+              Musculation, Cardio & CrossFit.
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-zinc-400">
-            Every square meter is engineered for measurable output. Click any
-            discipline to inspect daily class windows, equipment specs, and
-            coaching structure.
+            Engineered as a premier salle de sport and salle de musculation in
+            Sidi Alouane, Mahdia. Click any discipline to inspect daily windows,
+            equipment specs, and coaching structure.
           </p>
         </motion.div>
 

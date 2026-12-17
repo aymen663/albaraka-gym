@@ -6,7 +6,7 @@ import { ArrowRight, Flame, Play, Zap } from "lucide-react";
 
 const FACILITY_PILLARS = [
   { label: "Open Tue–Sun", value: "10:00 – 21:00" },
-  { label: "Location", value: "Sidi Alouane" },
+  { label: "Gym Sidi Alouane", value: "Mahdia, Tunisia" },
 ];
 
 export function HeroSection() {
@@ -52,7 +52,7 @@ export function HeroSection() {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#CCFF00]" />
             </span>
             <span className="text-[11px] font-bold tracking-[0.2em] text-[#CCFF00] uppercase">
-              Salle de Gym · Cité Dar Chaabane, Sidi Alouane
+              Salle de Sport Sidi Alouane · Cité Dar Chaabane 5190
             </span>
           </motion.div>
 
@@ -64,7 +64,7 @@ export function HeroSection() {
           >
             Forge Your Peak.
             <span className="mt-2 block bg-gradient-to-r from-[#CCFF00] via-[#e4ff66] to-[#FF5500] bg-clip-text text-transparent">
-              Own The Iron.
+              ALbaraka GYM Sidi Alouane.
             </span>
           </motion.h1>
 
@@ -74,9 +74,12 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.16, ease: "easeOut" }}
             className="mt-6 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg"
           >
-            ALbaraka GYM in Cité Dar Chaabane, Sidi Alouane — built for athletes
-            and committed lifters. Train across calibrated bodybuilding
-            stations, high-output cardio conditioning decks, competitive
+            Votre{" "}
+            <strong className="font-semibold text-white">
+              salle de sport et salle de musculation à Sidi Alouane
+            </strong>{" "}
+            (Cité Dar Chaabane, Mahdia, Tunisia). Built for strength and fitness
+            athletes with calibrated bodybuilding stations, cardio decks,
             CrossFit rigs, and bespoke 1-on-1 personal training.
           </motion.p>
 
